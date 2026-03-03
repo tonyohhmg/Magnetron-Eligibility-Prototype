@@ -1,0 +1,701 @@
+/* =====================================================
+   GLOBAL RESET & BASE LAYOUT
+===================================================== */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6f8;
+  color: #1f2937;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+
+/* =====================================================
+   TYPOGRAPHY
+===================================================== */
+
+h1 {
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.17rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.step-title {
+  margin-bottom: 16px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.card-subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+
+/* =====================================================
+   BUTTONS (Primary / Secondary / Option)
+===================================================== */
+
+.button-group {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+}
+
+/* Primary buttons (Next / Continue) */
+.button-primary {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button-primary:hover {
+  background: #1d4ed8;
+}
+
+.button-primary:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secondary button (Back) */
+.button-secondary {
+  padding: 10px 18px;
+  margin-right: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #374151;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button-secondary:hover {
+  background: #1f2937;
+}
+
+/* Yes/No full-width option buttons */
+.button-option {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid #9ca3af;
+  background: #ffffff;
+  color: #374151;
+  font-weight: 500;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button-option:hover {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.button-option.selected {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #065f46;
+}
+
+/* Option selection indicator (circle) */
+.option-indicator {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #9ca3af;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.button-option.selected .option-indicator {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: white;
+}
+
+/* Edit link button */
+.edit-link {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+}
+
+.edit-link:hover {
+  text-decoration: underline;
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.navigation .next-btn {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+
+/* =====================================================
+   PROGRESS BAR
+===================================================== */
+
+.progress-container {
+  margin-bottom: 30px;
+}
+
+.progress-bar {
+  background: #e5e7eb;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  border-radius: 999px;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* =====================================================
+   STEP TRANSITION ANIMATION
+===================================================== */
+
+.step-container {
+  position: relative;
+  min-height: 140px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.step-content {
+  width: 100%;
+  animation: fadeSlide 0.25s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =====================================================
+   CUSTOM CHECKBOX STYLING
+===================================================== */
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  display: none;
+}
+
+/* Circular checkbox container */
+.custom-check {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+
+  border-radius: 50%;
+  border: 2px solid #9ca3af;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.2s ease;
+}
+
+/* Hidden check icon */
+.custom-check i {
+  font-size: 16px;
+  color: white;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.15s ease;
+}
+
+/* Checked state */
+.checkbox-row input:checked + .custom-check {
+  background-color: #16a34a;
+  border-color: #16a34a;
+}
+
+.checkbox-row input:checked + .custom-check i {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkbox-label {
+  line-height: 1;
+}
+
+
+/* =====================================================
+   REVIEW SCREEN
+===================================================== */
+
+.review-wrapper {
+  text-align: left;
+}
+
+.review-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.review-summary-box {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.review-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.review-left {
+  max-width: 60%;
+}
+
+.review-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.review-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.review-pill.yes {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.review-pill.no {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.chip {
+  background: #f3f4f6;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.review-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+
+/* =====================================================
+   RESULT SCREEN
+===================================================== */
+
+.result-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.result-card {
+  padding: 32px;
+  border-radius: 12px;
+  text-align: center;
+  animation: resultPop 0.25s ease;
+}
+
+.result-card.eligible {
+  background: #ecfdf5;
+  border: 2px solid #10b981;
+}
+
+.result-card.needs-proof {
+  background: #fffbeb;
+  border: 2px solid #f59e0b;
+}
+
+.result-card.not-eligible {
+  background: #fef2f2;
+  border: 2px solid #ef4444;
+}
+
+.result-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.result-description {
+  margin: 16px 0 24px;
+  color: #4b5563;
+}
+
+.result-meta {
+  font-size: 14px;
+  margin-bottom: 24px;
+  color: #6b7280;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.next-steps {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.next-steps h3 {
+  margin-bottom: 12px;
+}
+
+.next-steps p {
+  margin-bottom: 10px;
+}
+
+@keyframes resultPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* =====================================================
+   LAYOUT STRUCTURES
+===================================================== */
+
+/* Two-panel eligibility layout */
+.eligibility-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.info-panel {
+  flex: 1;
+}
+
+.checker-panel {
+  flex: 1.2;
+}
+
+/* Card-based layout */
+.two-card-layout {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.eligibility-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.25),
+    0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.settlement-card {
+  flex: 0.9;
+}
+
+.eligibility-card {
+  flex: 1.1;
+}
+
+
+/* =====================================================
+   ACCORDION
+===================================================== */
+
+.accordion {
+  margin-top: 20px;
+}
+
+.accordion-item {
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Base accordion button */
+.accordion-button {
+  width: 100%;
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: #374151;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Remove default browser focus */
+.accordion-button:focus {
+  outline: none;
+}
+
+/* Custom accessible focus ring (keyboard only) */
+.accordion-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+  border-radius: 6px;
+}
+
+.accordion-panel {
+  overflow: hidden;
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+}
+
+.accordion-panel[data-headlessui-state="open"] {
+  padding: 12px 0 16px 0;
+}
+
+/* Accordion icon animation */
+.accordion-icon {
+  font-size: 14px;
+  transition: transform 0.25s ease;
+}
+
+.accordion-icon.rotate {
+  transform: rotate(180deg);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+  .two-card-layout {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .eligibility-layout {
+    flex-direction: column;
+  }
+
+  .checker-panel {
+    margin-top: 24px;
+  }
+}
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
+.hero-section {
+  min-height: 100vh;
+  width: 100vw;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #1e293b 40%,
+    #312e81 100%
+  );
+
+  position: relative;
+}
+
+/* Center content */
+.hero-inner {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* Header styling */
+.hero-header {
+  text-align: center;
+  color: white;
+  margin-bottom: 64px;
+}
+
+.hero-header h1 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-header p {
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+/* Two card layout */
+.two-card-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .two-card-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.settlement-hero {
+  color: white;
+  text-align: center;
+}
+
+.settlement-hero h1 {
+  font-size: 44px;
+  margin-bottom: 16px;
+}
+
+.hero-description {
+  font-size: 18px;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.settlement-details {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.detail-item h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.detail-item p {
+  opacity: 0.9;
+  line-height: 1.6;
+}
